@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MessMate — Live Daily Mess Menus &amp; Campus Dining Discovery</title>
+  
+  <!-- Modern Clean Food & SaaS Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+
+  <!-- Zomato / Swiggy Style Modern CSS -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar (Zomato / Swiggy inspired) -->
+  <header class="swiggy-navbar">
+    <div class="nav-wrapper">
+      
+      <!-- Brand & Campus Location Selector -->
+      <div class="nav-brand-section">
+        <a href="#student" class="brand-link" id="logo-link">
+          <div class="brand-emblem-badge">
+            <span>🍲</span>
+          </div>
+          <div class="brand-text-block">
+            <span class="brand-title">MessMate</span>
+            <span class="brand-sub">CAMPUS DINING</span>
+          </div>
+        </a>
+
+        <!-- Campus Selector Dropdown Pill (Zomato location selector style) -->
+        <div class="campus-selector-dropdown-wrapper">
+          <button type="button" class="campus-select-btn" id="campus-dropdown-trigger" title="Choose your college campus or area">
+            <span class="campus-pin">📍</span>
+            <span class="campus-name" id="current-campus-label">D.Y. Patil Lohgaon, Pune</span>
+            <span class="campus-arrow">▼</span>
+          </button>
+          
+          <div class="campus-menu-popover" id="campus-popover" style="display:none;">
+            <div class="popover-header">Select College Campus / Area</div>
+            <div class="campus-options-list">
+              <button type="button" class="campus-opt active" data-campus="lohgaon">
+                <span class="opt-icon">🎓</span>
+                <div class="opt-text">
+                  <b>D.Y. Patil University Rd, Lohgaon</b>
+                  <small>5 messes &amp; dining hubs active</small>
+                </div>
+              </button>
+              <button type="button" class="campus-opt" data-campus="fcroad">
+                <span class="opt-icon">🏛️</span>
+                <div class="opt-text">
+                  <b>FC Road &amp; Fergusson College</b>
+                  <small>3 popular student messes</small>
+                </div>
+              </button>
+              <button type="button" class="campus-opt" data-campus="kothrud">
+                <span class="opt-icon">🏫</span>
+                <div class="opt-text">
+                  <b>Karve Nagar &amp; Cummins / MIT</b>
+                  <small>3 engineering student hubs</small>
+                </div>
+              </button>
+              <button type="button" class="campus-opt" data-campus="all">
+                <span class="opt-icon">📍</span>
+                <div class="opt-text">
+                  <b>All Pune Campuses &amp; Areas</b>
+                  <small>View all 14 dining places</small>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Search Bar (Swiggy / Zomato dynamic search) -->
+      <div class="nav-search-wrapper" id="nav-search-container">
+        <span class="search-ico">🔍</span>
+        <input 
+          type="search" 
+          id="main-search-input" 
+          class="nav-search-box" 
+          placeholder="Search for &quot;Unlimited Chapati&quot;, &quot;Paneer&quot;, &quot;Chicken Thali&quot;, &quot;Shree Sai Mess&quot;..." 
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear-cross" id="search-clear-btn" title="Clear search" style="display:none;">✕</button>
+      </div>
+
+      <!-- Right Navigation Actions -->
+      <div class="nav-actions-section">
+        <button type="button" class="nav-icon-link" id="btn-toggle-favorites" title="View Bookmarked Messes">
+          <span>❤️</span>
+          <span class="fav-count-pill" id="fav-count-badge" style="display:none;">0</span>
+        </button>
+
+        <a href="#student" class="nav-pill-link active" id="btn-nav-browse">
+          <span>🍽️</span> Dining &amp; Messes
+        </a>
+
+        <!-- Swiggy Partner / Zomato Merchant style button -->
+        <a href="#owner" class="nav-partner-btn" id="btn-nav-owner">
+          <span>👨‍🍳</span> Partner with Us
+        </a>
+
+        <button class="theme-btn" id="theme-btn" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+          🌓
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic Views Container (Student Discovery Grid OR Owner Dashboard) -->
+  <main id="app-view"></main>
+
+  <!-- Digital Menu Card & Reviews Modal (Zomato Dining Menu Experience) -->
+  <div class="modal-backdrop" id="details-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-top-bar">
+        <div id="modal-header-info"></div>
+        <button class="modal-dismiss-btn" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-content-area" id="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Notification Toasts Hub -->
+  <div class="toast-hub" id="toast-container"></div>
+
+  <!-- Application Script -->
+  <script src="/app.js"></script>
+</body>
+</html>

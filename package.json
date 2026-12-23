@@ -1,0 +1,22 @@
+{
+  "name": "messmate",
+  "version": "2.0.0",
+  "description": "MessMate - Live daily menus and interactive map of every student mess near you",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "mess",
+    "hostel",
+    "food",
+    "leaflet",
+    "maps",
+    "sqlite",
+    "student",
+    "menus"
+  ],
+  "author": "MessMate Team",
+  "license": "ISC"
+}
